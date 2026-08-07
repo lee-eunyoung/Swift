@@ -17,13 +17,15 @@ Swift is a customizable eCommerce storefront built on the **DynamicWeb 10** plat
 npm install          # Install dependencies
 npm run build        # Production build (minified, with source maps)
 npm run dev          # Development build with watch mode
+npm test             # Run unit tests (Vitest + jsdom)
+npm run test:watch   # Run unit tests in watch mode
 ```
 
 Build output goes to `Files/Templates/Designs/Swift-v2/Assets/` (JS + CSS).
 
 The build runs ESLint and Stylelint — build fails on lint errors/warnings.
 
-There are no automated tests. Quality is enforced through linting and manual QA.
+Unit tests live in `_src/js/__tests__/` (Vitest with jsdom, configured in `vitest.config.js`). `vitest.setup.js` stubs `window.bootstrap` since modules read it at load time. Coverage is currently limited to `_cart.js`; server-side Razor templates are still covered by manual QA only.
 
 ## Architecture
 
